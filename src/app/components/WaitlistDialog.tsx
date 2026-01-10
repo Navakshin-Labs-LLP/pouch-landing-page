@@ -3,8 +3,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Loader2, CheckCircle2 } from 'lucide-react';
-import { projectId, publicAnonKey } from '../../../utils/supabase/info.tsx';
 import { toast } from 'sonner';
+import { getEmailError } from '../utils/validation';
+
+const FORMSPARK_FORM_ID = import.meta.env.VITE_FORMSPARK_FORM_ID;
 
 interface WaitlistDialogProps {
   children: React.ReactNode;
@@ -15,17 +17,26 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const validationError = getEmailError(email);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    setError(null);
     setLoading(true);
 
     try {
-      const response = await fetch(`https://${projectId}.supabase.co/functions/v1/make-server-cb743d76/waitlist`, {
+      const response = await fetch(`https://submit-form.com/${FORMSPARK_FORM_ID}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${publicAnonKey}`
+          'Accept': 'application/json'
         },
         body: JSON.stringify({ email })
       });
@@ -34,12 +45,13 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
 
       setSuccess(true);
       toast.success("Welcome to the family! You're on the list.");
-      
+
       // Reset after a delay
       setTimeout(() => {
         setOpen(false);
         setSuccess(false);
         setEmail('');
+        setError(null);
       }, 2000);
 
     } catch (error) {
@@ -51,7 +63,10 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(isOpen) => {
+        setOpen(isOpen);
+        if (!isOpen) setError(null);
+      }}>
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
@@ -62,7 +77,7 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
             Be the first to know when we launch.
           </DialogDescription>
         </DialogHeader>
-        
+
         {success ? (
           <div className="py-6 flex flex-col items-center justify-center text-center space-y-3">
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
@@ -77,14 +92,17 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
               <Input
                 type="email"
                 placeholder="Enter your email address"
-                required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setError(null);
+                }}
+                className={`w-full ${error ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
               />
+              {error && <p className="text-sm text-red-500">{error}</p>}
             </div>
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               className="w-full bg-[#FF6B6B] hover:bg-[#ff5252] text-white font-bold"
               disabled={loading}
             >
