@@ -142,7 +142,7 @@ export const PrivacyPolicyPage = () => {
             </p>
             <p className="text-gray-600">
               <strong>Email:</strong> support@pouch-app.com<br />
-              <strong>Company:</strong> Pouch Inc.
+              <strong>Company:</strong> Pouch App Inc.
             </p>
           </section>
         </div>

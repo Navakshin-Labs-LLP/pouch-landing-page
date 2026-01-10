@@ -68,10 +68,6 @@ export const Footer = () => {
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-400">
                 <a href="/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="/terms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Terms of Service</a>
-                <span className="flex items-center gap-2 text-[#95E1D3] bg-[#95E1D3]/10 px-3 py-1 rounded-full text-xs font-medium">
-                    <div className="w-1.5 h-1.5 bg-[#95E1D3] rounded-full"></div>
-                    No data collection, all data local
-                </span>
             </div>
         </div>
       </div>
