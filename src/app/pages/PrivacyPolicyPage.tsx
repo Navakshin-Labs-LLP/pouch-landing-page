@@ -114,7 +114,7 @@ export const PrivacyPolicyPage = () => {
               <li><strong>Data Portability:</strong> Your local data can be exported from your device at any time</li>
             </ul>
             <p className="text-gray-600 leading-relaxed mt-4">
-              To exercise any of these rights, please contact us at privacy@pouch.finance.
+              To exercise any of these rights, please contact us at support@pouch-app.com.
             </p>
           </section>
 
@@ -141,8 +141,8 @@ export const PrivacyPolicyPage = () => {
               If you have any questions about this Privacy Policy or our privacy practices, please contact us at:
             </p>
             <p className="text-gray-600">
-              <strong>Email:</strong> privacy@pouch.finance<br />
-              <strong>Company:</strong> Pouch Financial Inc.
+              <strong>Email:</strong> support@pouch-app.com<br />
+              <strong>Company:</strong> Pouch Inc.
             </p>
           </section>
         </div>
@@ -152,7 +152,7 @@ export const PrivacyPolicyPage = () => {
       <footer className="border-t border-gray-100 mt-16">
         <div className="max-w-4xl mx-auto px-4 py-8">
           <p className="text-sm text-gray-400 text-center">
-            © 2024 Pouch Financial Inc. All rights reserved.
+            © 2026 Pouch App Inc. All rights reserved.
           </p>
         </div>
       </footer>

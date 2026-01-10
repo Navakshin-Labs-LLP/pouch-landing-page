@@ -58,40 +58,13 @@ export const Footer = () => {
                     <span className="text-xl font-bold tracking-tight">Pouch</span>
                 </div>
                 <p className="text-gray-400 max-w-sm">
-                    Empowering parents with financial clarity and privacy. Built with ❤️ for families everywhere.
+                    Empowering parents with financial clarity and privacy. Built with ❤️ for moms and moms-to-be everywhere.
                 </p>
-            </div>
-
-            <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
-                <h3 className="font-bold text-lg mb-2">Stay in the loop</h3>
-                <p className="text-gray-400 text-sm mb-4">Get updates on our launch and exclusive financial tips.</p>
-                <form onSubmit={handleSubmit} className="space-y-2">
-                    <div className="flex gap-2">
-                      <input
-                          type="email"
-                          placeholder="Enter your email"
-                          value={email}
-                          onChange={(e) => {
-                            setEmail(e.target.value);
-                            if (error) setError(null);
-                          }}
-                          className={`flex-1 px-4 py-3 rounded-lg bg-white/10 border text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FF6B6B] ${error ? 'border-red-400' : 'border-white/10'}`}
-                      />
-                      <button
-                        type="submit"
-                        disabled={loading}
-                        className="px-6 py-3 bg-[#FF6B6B] rounded-lg font-bold hover:bg-[#ff5252] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
-                      >
-                        {loading ? <Loader2 className="animate-spin h-5 w-5" /> : 'Subscribe'}
-                      </button>
-                    </div>
-                    {error && <p className="text-red-400 text-sm">{error}</p>}
-                </form>
             </div>
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-500 text-sm">© 2024 Pouch Financial Inc. All rights reserved.</p>
+            <p className="text-gray-500 text-sm">© 2026 Pouch App Inc. All rights reserved.</p>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-400">
                 <a href="/privacy" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="/terms" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Terms of Service</a>

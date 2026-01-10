@@ -25,7 +25,7 @@ export const TermsOfServicePage = () => {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-gray-900">1. Acceptance of Terms</h2>
             <p className="text-gray-600 leading-relaxed">
-              By accessing or using Pouch ("the App"), provided by Pouch Financial Inc. ("we," "our," or "us"),
+              By accessing or using Pouch ("the App"), provided by Pouch Inc. ("we," "our," or "us"),
               you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms,
               please do not use the App.
             </p>
@@ -92,7 +92,7 @@ export const TermsOfServicePage = () => {
             <h2 className="text-xl font-semibold text-gray-900">6. Intellectual Property</h2>
             <p className="text-gray-600 leading-relaxed">
               All content, features, and functionality of the App, including but not limited to text,
-              graphics, logos, icons, images, and software, are the exclusive property of Pouch Financial
+              graphics, logos, icons, images, and software, are the exclusive property of Pouch
               Inc. and are protected by international copyright, trademark, and other intellectual property
               laws.
             </p>
@@ -130,7 +130,7 @@ export const TermsOfServicePage = () => {
             <h2 className="text-xl font-semibold text-gray-900">9. Limitation of Liability</h2>
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
               <p className="text-gray-700 leading-relaxed text-sm">
-                TO THE FULLEST EXTENT PERMITTED BY LAW, POUCH FINANCIAL INC. SHALL NOT BE LIABLE FOR ANY
+                TO THE FULLEST EXTENT PERMITTED BY LAW, POUCH INC. SHALL NOT BE LIABLE FOR ANY
                 INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS
                 OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL,
                 OR OTHER INTANGIBLE LOSSES.
@@ -148,7 +148,7 @@ export const TermsOfServicePage = () => {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-gray-900">10. Indemnification</h2>
             <p className="text-gray-600 leading-relaxed">
-              You agree to indemnify and hold harmless Pouch Financial Inc. and its officers, directors,
+              You agree to indemnify and hold harmless Pouch Inc. and its officers, directors,
               employees, and agents from any claims, damages, losses, liabilities, and expenses (including
               legal fees) arising from your use of the App or violation of these Terms.
             </p>
@@ -176,7 +176,7 @@ export const TermsOfServicePage = () => {
             <h2 className="text-xl font-semibold text-gray-900">13. Governing Law</h2>
             <p className="text-gray-600 leading-relaxed">
               These Terms shall be governed by and construed in accordance with the laws of the jurisdiction
-              in which Pouch Financial Inc. is incorporated, without regard to its conflict of law provisions.
+              in which Pouch App is incorporated, without regard to its conflict of law provisions.
             </p>
           </section>
 
@@ -195,8 +195,8 @@ export const TermsOfServicePage = () => {
               If you have any questions about these Terms, please contact us at:
             </p>
             <p className="text-gray-600">
-              <strong>Email:</strong> legal@pouch.finance<br />
-              <strong>Company:</strong> Pouch Financial Inc.
+              <strong>Email:</strong> support@pouch-app.com<br />
+              <strong>Company:</strong> Pouch Inc.
             </p>
           </section>
         </div>
@@ -206,7 +206,7 @@ export const TermsOfServicePage = () => {
       <footer className="border-t border-gray-100 mt-16">
         <div className="max-w-4xl mx-auto px-4 py-8">
           <p className="text-sm text-gray-400 text-center">
-            © 2024 Pouch Financial Inc. All rights reserved.
+            © 2026 Pouch App Inc. All rights reserved.
           </p>
         </div>
       </footer>

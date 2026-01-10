@@ -1,5 +1,7 @@
 import React from 'react';
 import { Kangaroo } from './ui/Kangaroo';
+import { WaitlistDialog } from './WaitlistDialog';
+import { Heart } from 'lucide-react';
 
 export const Navbar = () => {
   return (
@@ -15,9 +17,12 @@ export const Navbar = () => {
         <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-[#4A4A4A] font-medium hover:text-[#FF6B6B] transition-colors">Features</a>
             <a href="#security" className="text-[#4A4A4A] font-medium hover:text-[#FF6B6B] transition-colors">Privacy</a>
-            <button className="px-5 py-2.5 bg-[#4A4A4A] text-white rounded-lg font-bold hover:bg-gray-800 transition-colors">
-                Get Early Access
-            </button>
+            <WaitlistDialog>
+              <button className="px-9 py-2.5 bg-[#FF6B6B] text-white rounded-2xl font-semibold text-lg hover:bg-[#ff8585] transition-all transform hover:scale-[1.02] shadow-xl shadow-[#FF6B6B]/20 flex items-center justify-center gap-2">
+                <Heart className="w-5 h-5 fill-current" />
+                Join our waitlist
+              </button>
+            </WaitlistDialog>
         </div>
       </div>
     </nav>
