@@ -3,8 +3,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Loader2, CheckCircle2 } from 'lucide-react';
-import { projectId, publicAnonKey } from '../../../utils/supabase/info.tsx';
 import { toast } from 'sonner';
+
+const FORMSPARK_FORM_ID = import.meta.env.VITE_FORMSPARK_FORM_ID;
 
 interface WaitlistDialogProps {
   children: React.ReactNode;
@@ -21,11 +22,11 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
     setLoading(true);
 
     try {
-      const response = await fetch(`https://${projectId}.supabase.co/functions/v1/make-server-cb743d76/waitlist`, {
+      const response = await fetch(`https://submit-form.com/${FORMSPARK_FORM_ID}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${publicAnonKey}`
+          'Accept': 'application/json'
         },
         body: JSON.stringify({ email })
       });
@@ -34,7 +35,7 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
 
       setSuccess(true);
       toast.success("Welcome to the family! You're on the list.");
-      
+
       // Reset after a delay
       setTimeout(() => {
         setOpen(false);
@@ -62,7 +63,7 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
             Be the first to know when we launch.
           </DialogDescription>
         </DialogHeader>
-        
+
         {success ? (
           <div className="py-6 flex flex-col items-center justify-center text-center space-y-3">
             <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
@@ -83,8 +84,8 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
                 className="w-full"
               />
             </div>
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               className="w-full bg-[#FF6B6B] hover:bg-[#ff5252] text-white font-bold"
               disabled={loading}
             >

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Kangaroo } from './ui/Kangaroo';
-import { projectId, publicAnonKey } from '../../../utils/supabase/info.tsx';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
+
+const FORMSPARK_FORM_ID = import.meta.env.VITE_FORMSPARK_FORM_ID;
 
 export const Footer = () => {
   const [email, setEmail] = useState('');
@@ -11,15 +12,15 @@ export const Footer = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    
+
     setLoading(true);
 
     try {
-      const response = await fetch(`https://${projectId}.supabase.co/functions/v1/make-server-cb743d76/waitlist`, {
+      const response = await fetch(`https://submit-form.com/${FORMSPARK_FORM_ID}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${publicAnonKey}`
+          'Accept': 'application/json'
         },
         body: JSON.stringify({ email })
       });
@@ -37,10 +38,6 @@ export const Footer = () => {
     }
   };
 
-  const handleDownloadCsv = () => {
-    window.open(`https://${projectId}.supabase.co/functions/v1/make-server-cb743d76/waitlist/csv`, '_blank');
-  };
-
   return (
     <footer className="bg-[#4A4A4A] text-white py-16">
       <div className="max-w-6xl mx-auto px-4">
@@ -56,21 +53,21 @@ export const Footer = () => {
                     Empowering parents with financial clarity and privacy. Built with ❤️ for families everywhere.
                 </p>
             </div>
-            
+
             <div className="bg-white/5 p-8 rounded-2xl border border-white/10">
                 <h3 className="font-bold text-lg mb-2">Stay in the loop</h3>
                 <p className="text-gray-400 text-sm mb-4">Get updates on our launch and exclusive financial tips.</p>
                 <form onSubmit={handleSubmit} className="flex gap-2">
-                    <input 
-                        type="email" 
-                        placeholder="Enter your email" 
+                    <input
+                        type="email"
+                        placeholder="Enter your email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         className="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#FF6B6B]"
                     />
-                    <button 
-                      type="submit" 
+                    <button
+                      type="submit"
                       disabled={loading}
                       className="px-6 py-3 bg-[#FF6B6B] rounded-lg font-bold hover:bg-[#ff5252] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
                     >
@@ -79,7 +76,7 @@ export const Footer = () => {
                 </form>
             </div>
         </div>
-        
+
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">© 2024 Pouch Financial Inc. All rights reserved.</p>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-400">
@@ -89,15 +86,6 @@ export const Footer = () => {
                     <div className="w-1.5 h-1.5 bg-[#95E1D3] rounded-full"></div>
                     No data collection, all data local
                 </span>
-                
-                {/* Admin/Owner Link to download CSV */}
-                <button 
-                  onClick={handleDownloadCsv}
-                  className="text-xs text-gray-600 hover:text-gray-400 transition-colors"
-                  title="Admin: Download Waitlist CSV"
-                >
-                  Download CSV
-                </button>
             </div>
         </div>
       </div>
