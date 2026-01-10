@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Kangaroo } from './ui/Kangaroo';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
+import { PrivacyPolicy } from './PrivacyPolicy';
+import { TermsOfService } from './TermsOfService';
 
 const FORMSPARK_FORM_ID = import.meta.env.VITE_FORMSPARK_FORM_ID;
 
@@ -80,8 +82,12 @@ export const Footer = () => {
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">© 2024 Pouch Financial Inc. All rights reserved.</p>
             <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-400">
-                <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+                <PrivacyPolicy>
+                  <button className="hover:text-white transition-colors">Privacy Policy</button>
+                </PrivacyPolicy>
+                <TermsOfService>
+                  <button className="hover:text-white transition-colors">Terms of Service</button>
+                </TermsOfService>
                 <span className="flex items-center gap-2 text-[#95E1D3] bg-[#95E1D3]/10 px-3 py-1 rounded-full text-xs font-medium">
                     <div className="w-1.5 h-1.5 bg-[#95E1D3] rounded-full"></div>
                     No data collection, all data local
