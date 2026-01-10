@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { getEmailError } from '../utils/validation';
 
 const FORMSPARK_FORM_ID = import.meta.env.VITE_FORMSPARK_FORM_ID;
 
@@ -16,9 +17,18 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const validationError = getEmailError(email);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    setError(null);
     setLoading(true);
 
     try {
@@ -41,6 +51,7 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
         setOpen(false);
         setSuccess(false);
         setEmail('');
+        setError(null);
       }, 2000);
 
     } catch (error) {
@@ -52,7 +63,10 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(isOpen) => {
+        setOpen(isOpen);
+        if (!isOpen) setError(null);
+      }}>
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
@@ -78,11 +92,14 @@ export const WaitlistDialog = ({ children }: WaitlistDialogProps) => {
               <Input
                 type="email"
                 placeholder="Enter your email address"
-                required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full"
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setError(null);
+                }}
+                className={`w-full ${error ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
               />
+              {error && <p className="text-sm text-red-500">{error}</p>}
             </div>
             <Button
               type="submit"
